@@ -1,0 +1,123 @@
+# =========================
+# Ambientes virtuais Python
+# =========================
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# =========================
+# Testes / caches Python
+# =========================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# =========================
+# Java / Maven
+# =========================
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*.log
+replay_pid*.log
+
+# =========================
+# Node / front-end
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vite/
+.next/
+.parcel-cache/
+coverage/
+
+# =========================
+# Playwright
+# =========================
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# =========================
+# Selenium / drivers baixados
+# =========================
+chromedriver
+chromedriver.exe
+geckodriver
+geckodriver.exe
+msedgedriver
+msedgedriver.exe
+
+# =========================
+# Banco de dados local
+# =========================
+*.sqlite3
+*.db
+
+# =========================
+# Variáveis de ambiente
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# IDEs e editores
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# =========================
+# Sistema operacional
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Temporários e Logs
+# =========================
+*.tmp
+*.log
+tmp/
+temp/
+*.pid
+
+# PDFs em geral são ignorados (materiais da disciplina), mas as entregas não.
+*.pdf
