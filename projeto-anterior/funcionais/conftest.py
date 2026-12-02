@@ -34,10 +34,12 @@ def sistema():
         pytest.fail("Instale Node.js e execute npm ci em projeto-base-camadas.")
     # A aplicação usa a porta fixa 3000. Nunca reutilizar um servidor externo.
     with socket.socket() as sock:
+        # Permite execuções consecutivas mesmo com conexões em TIME_WAIT.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             sock.bind(("127.0.0.1", 3000))
-        except OSError:
-            pytest.fail("Porta 3000 ocupada. Encerre o servidor antes dos testes.")
+        except OSError as erro:
+            pytest.fail(f"Porta 3000 indisponível: {erro}. Verifique se há um servidor ativo.")
     # A cópia fica sob APP/tmp para resolver os node_modules da pasta pai.
     temp_root = APP / "tmp"
     temp_root.mkdir(exist_ok=True)
