@@ -41,6 +41,36 @@
     </section>
 
     <ul id="patient-list" class="patient-list"></ul>
+
+    <template id="patient-detail-template">
+      <li class="patient-detail" id="patient-detail">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="h5 m-0" id="detail-title"></h2>
+          <button type="button" id="close-detail-button" class="btn btn-outline-secondary btn-sm">Fechar</button>
+        </div>
+        <h3 class="h6">Novo atendimento</h3>
+        <form id="encounter-form" class="row g-2">
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="encounter-date">Data e horário</label>
+            <input id="encounter-date" class="form-control" name="startedAt" type="datetime-local" required />
+          </div>
+          <div class="col-12 col-md-8">
+            <label class="form-label" for="encounter-complaint">Queixa principal</label>
+            <input id="encounter-complaint" class="form-control" name="chiefComplaint" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="encounter-notes">Observações (opcional)</label>
+            <textarea id="encounter-notes" class="form-control" name="notes" rows="2"></textarea>
+          </div>
+          <div class="col-12">
+            <button id="save-encounter" class="btn btn-success" type="submit">Adicionar atendimento</button>
+          </div>
+        </form>
+        <p id="encounter-feedback" class="mt-2 mb-0" role="status"></p>
+        <h3 class="h6 mt-4">Histórico de atendimentos</h3>
+        <ul id="encounter-list" class="encounter-list" aria-live="polite"></ul>
+      </li>
+    </template>
   </main>
 
   <script type="module" src="./js/app.js"></script>

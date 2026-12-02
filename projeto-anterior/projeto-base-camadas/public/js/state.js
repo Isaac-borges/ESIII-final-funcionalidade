@@ -5,6 +5,13 @@
  */
 export const state = {
   patients: [],
+  selectedPatientId: null,
+  selectionVersion: 0,
+  encounters: [],
+  isLoadingEncounters: false,
+  isSavingEncounter: false,
+  encounterError: null,
+  encounterFeedback: null,
   formError: null,
   fieldErrors: {},
   previewUrl: null,
@@ -31,4 +38,35 @@ export function clearFormError() {
 export function setPreviewUrl(url) {
   if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
   state.previewUrl = url;
+}
+
+export function selectPatient(id) {
+  state.selectedPatientId = id;
+  state.selectionVersion += 1;
+  state.encounters = [];
+  state.isLoadingEncounters = id !== null;
+  state.isSavingEncounter = false;
+  state.encounterError = null;
+  state.encounterFeedback = null;
+  return state.selectionVersion;
+}
+
+export function setEncounters(encounters) {
+  state.encounters = encounters;
+  state.isLoadingEncounters = false;
+  state.encounterError = null;
+}
+
+export function setEncounterError(message) {
+  state.encounterError = message;
+  state.isLoadingEncounters = false;
+}
+
+export function setSavingEncounter(value) {
+  state.isSavingEncounter = value;
+}
+
+export function addEncounter(encounter) {
+  state.encounters = [encounter, ...state.encounters]
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt) || b.id - a.id);
 }
