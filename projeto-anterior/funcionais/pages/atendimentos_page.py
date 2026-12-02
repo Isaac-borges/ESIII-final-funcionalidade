@@ -18,7 +18,7 @@ class AtendimentosPage:
 
     def selecionar(self, paciente_id):
         card = (By.CSS_SELECTOR, f'[data-patient-id="{paciente_id}"]')
-        self.wait.until(EC.element_to_be_clickable(card)).click()
+        self.clicar(card)
         self.wait.until(EC.element_to_be_clickable(self.SALVAR))
         return self
 
