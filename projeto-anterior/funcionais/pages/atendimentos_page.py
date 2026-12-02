@@ -22,6 +22,15 @@ class AtendimentosPage:
         self.wait.until(EC.element_to_be_clickable(self.SALVAR))
         return self
 
+    def clicar(self, seletor):
+        """Centraliza o elemento na área visível antes do clique nativo."""
+        elemento = self.wait.until(EC.element_to_be_clickable(seletor))
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
+            elemento,
+        )
+        self.wait.until(EC.element_to_be_clickable(seletor)).click()
+
     def cadastrar(self, data, queixa, notas=""):
         preencher_data(self.driver, self.wait.until(EC.visibility_of_element_located((By.ID, "encounter-date"))), data)
         for id_, valor in (("encounter-complaint", queixa), ("encounter-notes", notas)):
@@ -29,7 +38,7 @@ class AtendimentosPage:
             campo.clear()
             if valor:
                 campo.send_keys(valor)
-        self.wait.until(EC.element_to_be_clickable(self.SALVAR)).click()
+        self.clicar(self.SALVAR)
 
     def campo_obrigatorio_invalido(self, id_):
         return self.wait.until(lambda d: d.execute_script("return arguments[0].validity.valueMissing && !arguments[0].validity.valid", d.find_element(By.ID, id_)))
