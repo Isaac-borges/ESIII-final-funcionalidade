@@ -1,0 +1,16 @@
+﻿suite,execucao,casos,aprovados,falhas,erros,duracao_s,evidencia
+pacote-A/desafio,1,10,10,0,0,24,resultados/pacote-A/desafio-1.html
+pacote-A/desafio,2,10,10,0,0,24,resultados/pacote-A/desafio-2.html
+pacote-A/desafio,3,10,10,0,0,27,resultados/pacote-A/desafio-3.html
+pacote-A/exemplo,1,5,4,1,0,17,resultados/pacote-A/exemplo-1.html
+pacote-A/exemplo,2,5,2,2,1,20,resultados/pacote-A/exemplo-2.html
+pacote-A/exemplo,3,5,5,0,0,10,resultados/pacote-A/exemplo-3.html
+pacote-B/desafio,1,12,12,0,0,17,resultados/pacote-B/desafio-1.html
+pacote-B/desafio,2,12,12,0,0,17,resultados/pacote-B/desafio-2.html
+pacote-B/desafio,3,12,12,0,0,19,resultados/pacote-B/desafio-3.html
+pacote-B/exemplo,1,2,2,0,0,2,resultados/pacote-B/exemplo-1.html
+pacote-B/exemplo,2,2,2,0,0,3,resultados/pacote-B/exemplo-2.html
+pacote-B/exemplo,3,2,2,0,0,3,resultados/pacote-B/exemplo-3.html
+projeto-anterior/funcionais,1,12,12,0,0,25.688,resultados/projeto-anterior/funcionais-r1.html
+projeto-anterior/funcionais,2,12,12,0,0,25.875,resultados/projeto-anterior/funcionais-r2.html
+projeto-anterior/funcionais,3,12,12,0,0,25.568,resultados/projeto-anterior/funcionais-r3.html
