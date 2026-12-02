@@ -79,8 +79,18 @@ msedgedriver.exe
 # =========================
 # Banco de dados local
 # =========================
+*.sqlite
 *.sqlite3
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 
 # =========================
 # Variáveis de ambiente
@@ -121,3 +131,5 @@ temp/
 
 # PDFs em geral são ignorados (materiais da disciplina), mas as entregas não.
 *.pdf
+!relatorio.pdf
+!slides.pdf

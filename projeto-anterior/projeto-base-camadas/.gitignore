@@ -1,7 +1,29 @@
+# Dependências
 node_modules/
+
+# Banco de dados SQLite
 database/*.db
 database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+
+# Fotos dos pacientes
 uploads/*
 !uploads/.gitkeep
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos de compilação e cobertura
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Ambiente de desenvolvimento
 .DS_Store
 .vscode/
